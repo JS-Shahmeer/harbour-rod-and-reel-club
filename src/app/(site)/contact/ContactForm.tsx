@@ -24,27 +24,27 @@ export default function ContactForm({ defaultSubject = 'General Question' }: { d
     <form action={action} className="border border-harbour/20 bg-white p-8 sm:p-10 space-y-6">
       <div>
         <label className={LABEL} htmlFor="name">Name</label>
-        <input id="name" name="name" required className={FIELD} />
+        <input id="name" name="name" defaultValue={state.values?.name} required className={FIELD} />
       </div>
       <div className="grid sm:grid-cols-2 gap-6">
         <div>
           <label className={LABEL} htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required className={FIELD} />
+          <input id="email" name="email" defaultValue={state.values?.email} type="email" required className={FIELD} />
         </div>
         <div>
           <label className={LABEL} htmlFor="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" className={FIELD} />
+          <input id="phone" name="phone" defaultValue={state.values?.phone} type="tel" className={FIELD} />
         </div>
       </div>
       <div>
         <label className={LABEL} htmlFor="subject">Subject</label>
-        <select id="subject" name="subject" defaultValue={defaultSubject} className={FIELD}>
+        <select id="subject" name="subject" key={state.values?.subject} defaultValue={state.values?.subject || defaultSubject} className={FIELD}>
           {CONTACT_SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
       <div>
         <label className={LABEL} htmlFor="message">Message</label>
-        <textarea id="message" name="message" required rows={6} className={FIELD} />
+        <textarea id="message" name="message" defaultValue={state.values?.message} required rows={6} className={FIELD} />
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       {state.error && <p className="text-[13px] text-destructive" role="alert">{state.error}</p>}
