@@ -58,3 +58,9 @@ event/gallery/news filters, every call to action that leads to the contact form,
 (`tests/e2e/smtp-sink.mjs`), so tests check the exact email that would be sent (recipient, Reply-To,
 subject, body, escaping) without sending real mail. A message containing `SIMULATE-SMTP-FAILURE` is
 rejected by that server to test the error path.
+
+## Coming-soon mode
+
+Set `MAINTENANCE_MODE=true` in the environment (Hostinger environment variables or `.env`) and restart or redeploy. Every URL then shows a branded coming-soon page (marked `noindex` for search engines). Images and files still load. Remove the variable, or set it to `false`, and restart or redeploy to bring the full site back. While the switch is off, `/coming-soon` redirects to the home page.
+
+Test it with `MAINTENANCE_MODE=true npx playwright test maintenance` after a build.

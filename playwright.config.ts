@@ -32,6 +32,7 @@ export default defineConfig({
         SMTP_PASS: 'test-password',
         CONTACT_TO: 'officers@harbour.test',
         MAIL_FROM_NAME: 'HRRC Website',
+        MAINTENANCE_MODE: process.env.MAINTENANCE_MODE ?? '',
       },
     },
   ],
