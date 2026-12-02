@@ -1,6 +1,6 @@
 // Sends form submissions through the club's Hostinger mailbox over SMTP.
 import 'server-only';
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 
 function required(name: string) {
   const value = process.env[name];
@@ -8,7 +8,7 @@ function required(name: string) {
   return value;
 }
 
-let transport: nodemailer.Transporter | null = null;
+let transport: Transporter | null = null;
 
 function getTransport() {
   if (!transport) {
