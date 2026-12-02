@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -7,6 +8,11 @@ import { ALBUMS } from '@/lib/content';
 
 export function generateStaticParams() {
   return ALBUMS.map((a) => ({ id: a.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const album = await getAlbum((await params).id);
+  return album ? { title: `${album.title} | Gallery`, description: album.description ?? undefined } : {};
 }
 
 export default async function AlbumDetail({ params }: { params: Promise<{ id: string }> }) {
