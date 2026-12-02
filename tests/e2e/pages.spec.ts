@@ -56,7 +56,7 @@ test.describe('Every page loads', () => {
     await expect(page.getByRole('heading', { name: 'Upcoming Club Events' })).toBeVisible();
     await expect(page.locator('section', { hasText: 'Upcoming Club Events' }).locator('article')).toHaveCount(4);
     await expect(page.getByText('Next Tournament')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Late Summer Yellowtail Shootout' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Fill the Leaderboard', exact: true })).toBeVisible();
     await expect(page.locator('section', { hasText: 'From the Club Albums' }).locator('a[href^="/gallery/"]')).toHaveCount(3);
     await expect(page.locator('section', { hasText: 'Fishing Flashes' }).first().locator('article')).toHaveCount(3);
     await expect(page.getByText('Club Founded')).toBeVisible();

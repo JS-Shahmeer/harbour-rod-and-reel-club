@@ -172,8 +172,9 @@ test.describe('Every call to action leads to the contact form', () => {
   const ctas: [string, string, string, string][] = [
     // page, link text, expected URL, preselected subject
     ['/charters', 'Send a Charter Inquiry', '/contact?subject=Charters', 'Charters'],
-    ['/membership', 'Contact the Club', '/contact', 'General Question'],
-    ['/hope', 'Contact the Club', '/contact', 'General Question'],
+    ['/membership', 'Ask About Joining', '/contact?subject=Membership', 'Membership'],
+    ['/about', 'Contact the Club', '/contact?subject=Membership', 'Membership'],
+    ['/hope', 'Volunteer or Ask a Question', '/contact?subject=H.O.P.E.', 'H.O.P.E.'],
     ['/hope', 'Get Involved', '/contact', 'General Question'],
     ['/members', 'Ask About Member Access', '/contact', 'General Question'],
   ];

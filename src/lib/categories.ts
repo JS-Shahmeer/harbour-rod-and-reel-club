@@ -1,4 +1,4 @@
-export const EVENT_CATEGORIES = ['Club Meeting', 'Tournament', 'Seminar', 'Social Event', 'Conservation', 'Community Outreach'];
+export const EVENT_CATEGORIES = ['Club Meeting', 'Tournament', 'Seminar', 'Social Event', 'Club Trip', 'Community Outreach'];
 export const ALBUM_CATEGORIES = ['Fishing', 'Tournaments', 'Club Events', 'Members', 'Community', 'Conservation', 'Historical'];
 export const ARTICLE_CATEGORIES = ['Club News', 'Fishing', 'Tournaments', 'Conservation', 'Events'];
 export const TOURNAMENT_CATEGORIES = ['Open', 'Members Only', 'Junior', 'Charity', 'Series'];

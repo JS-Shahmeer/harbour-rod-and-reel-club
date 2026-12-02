@@ -13,10 +13,11 @@ export default async function Events() {
       <PageHeader
         eyebrow="Calendar"
         title="Club Events"
-        intro="Meetings, seminars, tournaments, social gatherings, conservation days, and community outreach — the club's year on the water and ashore."
+        intro="The club's 2027 calendar: board meetings, monthly seminars, fishing events, trips, social gatherings, and community outreach."
       />
       <section className="bg-offwhite">
         <div className="max-w-4xl mx-auto px-5 py-16">
+          <p className="mb-8 text-[13px] text-charcoal/60">Dates and details may change. Seminar topics are announced closer to each date.</p>
           <FilteredEvents items={events} />
         </div>
       </section>

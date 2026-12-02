@@ -12,9 +12,9 @@ export default function HopeSection() {
             <div className="mt-5 h-px w-16 bg-white/50" />
             <p className="mt-7 font-heading text-lg">H.O.P.E. — Harbour Ocean Preservation Enhancement</p>
             <p className="mt-4 text-[15px] leading-relaxed text-white/90">
-              H.O.P.E. represents the club&apos;s commitment to conservation, education, and community outreach —
-              caring for the harbour and the coastal waters beyond it so that fishing opportunities remain for
-              the anglers who come next.
+              Since 1995 the club has helped run H.O.P.E., a volunteer program that raises young white seabass in a
+              grow-out pen in Huntington Harbour and releases them to rebuild the wild population. More than 55,000
+              fish have been raised so far.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-3">
               <ClubButton to="/hope" variant="primary">Learn About H.O.P.E.</ClubButton>
