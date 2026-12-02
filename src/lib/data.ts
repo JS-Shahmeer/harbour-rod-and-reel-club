@@ -1,5 +1,4 @@
-// Read helpers for public pages. Module 1 serves static content; the same
-// function signatures will read from the database in later modules.
+// Read helpers for public pages, serving the static content in content.ts.
 import { ALBUMS, ARTICLES, EVENTS, FISHING_RESOURCES, MILESTONES, TOURNAMENTS } from '@/lib/content';
 
 export type EventItem = (typeof EVENTS)[number];
@@ -10,8 +9,9 @@ export type AlbumItem = (typeof ALBUMS)[number];
 const take = <T,>(rows: T[], limit?: number) => (limit ? rows.slice(0, limit) : rows);
 const asc = (k: 'date') => <T extends Record<typeof k, string>>(a: T, b: T) => a[k].localeCompare(b[k]);
 
-export async function getEvents(limit?: number): Promise<EventItem[]> {
-  return take([...EVENTS].sort(asc('date')), limit);
+export async function getEvents(limit?: number, opts: { skipBoardMeetings?: boolean } = {}): Promise<EventItem[]> {
+  const rows = opts.skipBoardMeetings ? EVENTS.filter((e) => e.category !== 'Club Meeting') : EVENTS;
+  return take([...rows].sort(asc('date')), limit);
 }
 
 export async function getTournaments(limit?: number): Promise<TournamentItem[]> {

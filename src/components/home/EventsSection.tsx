@@ -4,7 +4,7 @@ import EventRow from '@/components/content/EventRow';
 import { getEvents } from '@/lib/data';
 
 export default async function EventsSection() {
-  const events = await getEvents(4);
+  const events = await getEvents(4, { skipBoardMeetings: true });
   return (
     <section className="bg-offwhite">
       <div className="max-w-4xl mx-auto px-5 py-20">
