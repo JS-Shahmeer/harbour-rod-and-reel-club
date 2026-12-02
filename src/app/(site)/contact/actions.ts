@@ -5,13 +5,11 @@ import { CONTACT_SUBJECTS } from '@/lib/categories';
 import { escapeHtml, sendMail } from '@/lib/mailer';
 
 const schema = z.object({
-  name: z.string().trim().min(1, 'Please enter your name.').max(120),
-  email: z.string().trim().email('Please enter a valid email address.').max(200),
-  phone: z.string().trim().max(40).optional().or(z.literal('')),
-  subject: z.enum(CONTACT_SUBJECTS as [string, ...string[]]),
-  message: z.string().trim().min(1, 'Please enter a message.').max(5000),
-  // Honeypot: real visitors never fill this in.
-  website: z.string().max(0).optional().or(z.literal('')),
+  name: z.string().trim().min(1, 'Please enter your name.').max(120, 'Please shorten your name to 120 characters or fewer.'),
+  email: z.string().trim().email('Please enter a valid email address.').max(200, 'Please enter a valid email address.'),
+  phone: z.string().trim().max(40, 'Please enter a shorter phone number.').optional().or(z.literal('')),
+  subject: z.enum(CONTACT_SUBJECTS as [string, ...string[]], { message: 'Please choose a subject.' }),
+  message: z.string().trim().min(1, 'Please enter a message.').max(5000, 'Please keep your message under 5,000 characters.'),
 });
 
 export type ContactState = { ok: boolean; error?: string; values?: Record<string, string> };
@@ -19,11 +17,13 @@ export type ContactState = { ok: boolean; error?: string; values?: Record<string
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const raw = Object.fromEntries(formData) as Record<string, string>;
   const values = { name: raw.name ?? '', email: raw.email ?? '', phone: raw.phone ?? '', subject: raw.subject ?? '', message: raw.message ?? '' };
+  // Honeypot: real visitors never fill this hidden field. Bots get a normal thank-you and nothing is sent.
+  if (raw.website) return { ok: true };
+
   const parsed = schema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? 'Please check the form.', values };
 
-  const { name, email, phone, subject, message, website } = parsed.data;
-  if (website) return { ok: true }; // bot: pretend it worked, send nothing
+  const { name, email, phone, subject, message } = parsed.data;
 
   const rows: [string, string][] = [['Name', name], ['Email', email], ['Phone', phone || '—'], ['Subject', subject]];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}\n\n— Sent from the website contact form`;

@@ -45,3 +45,16 @@ The contact form sends each inquiry to the club's mailbox over SMTP. Set these i
 | `MAIL_FROM_NAME` | Optional sender name |
 
 Emails come from the club mailbox with the visitor as Reply-To, so officers can just hit Reply.
+
+## Tests
+
+```bash
+npm run test:e2e   # builds the site, then runs the Playwright suite
+```
+
+56 end-to-end tests cover every page, internal link and anchor, desktop and mobile navigation, the
+event/gallery/news filters, every call to action that leads to the contact form, responsive layout from
+375px to 1920px, and the contact form end to end. The site is started against a local test mail server
+(`tests/e2e/smtp-sink.mjs`), so tests check the exact email that would be sent (recipient, Reply-To,
+subject, body, escaping) without sending real mail. A message containing `SIMULATE-SMTP-FAILURE` is
+rejected by that server to test the error path.
